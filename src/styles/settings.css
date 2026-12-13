@@ -1,0 +1,295 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   QORE SETTINGS PAGE
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Settings Card ──────────────────────────────────────────────────────── */
+
+.settings-card {
+  background: var(--dash-surface);
+  border: 1px solid var(--dash-border);
+  border-radius: var(--dash-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--dash-shadow-sm);
+  max-width: 640px;
+}
+
+.settings-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 1.25rem 1.75rem;
+  border-bottom: 1px solid var(--dash-border);
+}
+
+.settings-card-header-icon {
+  color: var(--dash-text-secondary);
+}
+
+.settings-card-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--dash-text-primary);
+  letter-spacing: -0.01em;
+}
+
+.settings-card-body {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+/* ─── Avatar Preview (large) ─────────────────────────────────────────────── */
+
+.settings-avatar-preview {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--dash-border-subtle);
+  border-radius: var(--dash-radius-md);
+}
+
+.settings-avatar-large {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  background: var(--dash-border-subtle);
+  object-fit: cover;
+}
+
+.settings-avatar-info {
+  min-width: 0;
+}
+
+.settings-avatar-name {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--dash-text-primary);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.settings-avatar-email {
+  font-size: 0.8125rem;
+  color: var(--dash-text-secondary);
+  margin-top: 0.125rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─── Section / Label ────────────────────────────────────────────────────── */
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.settings-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--dash-text-primary);
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.settings-label-hint {
+  font-size: 0.75rem;
+  color: var(--dash-text-muted);
+  margin-top: -0.125rem;
+}
+
+/* ─── Avatar Grid ────────────────────────────────────────────────────────── */
+
+.settings-avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 480px) {
+  .settings-avatar-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.settings-avatar-option {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: var(--dash-border-subtle);
+  overflow: hidden;
+  padding: 0;
+}
+
+.settings-avatar-option:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.settings-avatar-option:active {
+  transform: scale(0.95);
+}
+
+.settings-avatar-option--selected {
+  border-color: var(--dash-text-primary);
+  box-shadow: 0 0 0 2px var(--dash-surface), 0 0 0 4px var(--dash-text-primary), 0 4px 16px rgba(0, 0, 0, 0.2);
+  transform: scale(1.05);
+}
+
+.settings-avatar-option-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.settings-avatar-check {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--dash-text-primary);
+  color: var(--dash-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* ─── Input ──────────────────────────────────────────────────────────────── */
+
+.settings-input {
+  width: 100%;
+  padding: 0.6875rem 1rem;
+  border: 1px solid var(--dash-border);
+  border-radius: var(--dash-radius-sm);
+  font-size: 0.9375rem;
+  color: var(--dash-text-primary);
+  background: var(--dash-surface);
+  transition: all var(--dash-transition);
+  outline: none;
+}
+
+.settings-input::placeholder {
+  color: var(--dash-text-muted);
+}
+
+.settings-input:focus {
+  border-color: var(--dash-text-primary);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+}
+
+.dark .settings-input:focus {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
+}
+
+.settings-input--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: var(--dash-border-subtle);
+}
+
+.settings-input-hint {
+  font-size: 0.75rem;
+  color: var(--dash-text-muted);
+  margin-top: -0.125rem;
+}
+
+/* ─── Error / Success ────────────────────────────────────────────────────── */
+
+.settings-error {
+  padding: 0.75rem 1rem;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: var(--dash-radius-sm);
+  color: #ef4444;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.settings-success {
+  padding: 0.75rem 1rem;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: var(--dash-radius-sm);
+  color: #10b981;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ─── Save Button ────────────────────────────────────────────────────────── */
+
+.settings-actions {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--dash-border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.settings-save-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.5rem;
+  background: var(--dash-accent);
+  color: var(--dash-surface);
+  border: none;
+  border-radius: var(--dash-radius-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--dash-transition);
+}
+
+.settings-save-btn:hover:not(:disabled) {
+  background: var(--dash-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--dash-shadow-md);
+}
+
+.settings-save-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.settings-save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ─── Spinner ────────────────────────────────────────────────────────────── */
+
+.settings-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: settings-spin 0.6s linear infinite;
+}
+
+@keyframes settings-spin {
+  to { transform: rotate(360deg); }
+}

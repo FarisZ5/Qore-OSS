@@ -1,0 +1,368 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   QORE EXERCISE PICKER MODAL
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.exercise-picker-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: picker-fade-in 200ms ease-out;
+}
+
+.exercise-picker-container {
+  width: 100%;
+  max-width: 680px;
+  height: 80vh;
+  max-height: 720px;
+  background: var(--dash-surface);
+  border: 1px solid var(--dash-border);
+  border-radius: var(--dash-radius-lg);
+  box-shadow: var(--dash-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: picker-slide-up 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes picker-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes picker-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mobile viewport adjustments */
+@media (max-width: 640px) {
+  .exercise-picker-overlay {
+    padding: 0;
+  }
+  .exercise-picker-container {
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: none;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Header */
+.exercise-picker-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--dash-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.exercise-picker-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--dash-text-primary);
+  letter-spacing: -0.01em;
+}
+
+.exercise-picker-close {
+  padding: 0.5rem;
+  border-radius: var(--dash-radius-full);
+  color: var(--dash-text-secondary);
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  transition: all var(--dash-transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exercise-picker-close:hover {
+  background: var(--dash-border-subtle);
+  color: var(--dash-text-primary);
+}
+
+/* Search and Filters Section */
+.exercise-picker-search-area {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--dash-border);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: var(--dash-bg);
+}
+
+.exercise-picker-search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.exercise-picker-search-icon {
+  position: absolute;
+  left: 1rem;
+  color: var(--dash-text-muted);
+  pointer-events: none;
+}
+
+.exercise-picker-search-input {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 1rem 0 2.75rem;
+  background: var(--dash-surface);
+  border: 1px solid var(--dash-border);
+  border-radius: var(--dash-radius-md);
+  font-size: 0.9375rem;
+  color: var(--dash-text-primary);
+  outline: none;
+  transition: all var(--dash-transition);
+}
+
+.exercise-picker-search-input:focus {
+  border-color: var(--dash-text-primary);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.04);
+}
+
+.dark .exercise-picker-search-input:focus {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.04);
+}
+
+/* Filters scrollable container */
+.exercise-picker-filters-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.exercise-picker-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none; /* Hide scrollbar on Firefox */
+  padding-bottom: 2px;
+}
+
+.exercise-picker-filter-group::-webkit-scrollbar {
+  display: none; /* Hide scrollbar on Chrome/Safari */
+}
+
+.exercise-picker-filter-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--dash-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+  width: 80px;
+}
+
+.exercise-picker-chip {
+  padding: 0.3125rem 0.75rem;
+  border-radius: var(--dash-radius-full);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  background: var(--dash-surface);
+  border: 1px solid var(--dash-border);
+  color: var(--dash-text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--dash-transition);
+}
+
+.exercise-picker-chip:hover {
+  background: var(--dash-border-subtle);
+  color: var(--dash-text-primary);
+}
+
+.exercise-picker-chip--active {
+  background: var(--dash-text-primary);
+  border-color: var(--dash-text-primary);
+  color: var(--dash-surface);
+}
+
+.exercise-picker-chip--active:hover {
+  background: var(--dash-text-primary);
+  color: var(--dash-surface);
+}
+
+/* Exercise List */
+.exercise-picker-results {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.exercise-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem;
+  border: 1px solid var(--dash-border);
+  border-radius: var(--dash-radius-md);
+  background: var(--dash-surface);
+  cursor: pointer;
+  transition: all var(--dash-transition);
+  text-align: left;
+  width: 100%;
+}
+
+.exercise-picker-row:hover {
+  border-color: var(--dash-text-primary);
+  transform: translateY(-1px);
+  box-shadow: var(--dash-shadow-sm);
+}
+
+.exercise-picker-row--selected {
+  background: var(--dash-border-subtle);
+  border-color: var(--dash-text-primary);
+}
+
+.exercise-picker-row-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--dash-radius-sm);
+  overflow: hidden;
+  background: var(--dash-bg);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--dash-border);
+}
+
+.exercise-picker-row-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.exercise-picker-row-thumb-placeholder {
+  color: var(--dash-text-muted);
+}
+
+.exercise-picker-row-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.exercise-picker-row-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--dash-text-primary);
+  margin-bottom: 0.125rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.exercise-picker-row-meta {
+  font-size: 0.75rem;
+  color: var(--dash-text-secondary);
+}
+
+.exercise-picker-row-check {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--dash-radius-full);
+  background: var(--dash-text-primary);
+  color: var(--dash-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Empty State / Loading State */
+.exercise-picker-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 4rem 2rem;
+  color: var(--dash-text-secondary);
+  text-align: center;
+}
+
+.exercise-picker-empty-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Trigger Button styling */
+.exercise-picker-trigger {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 1rem;
+  background: var(--dash-surface);
+  border: 1px solid var(--dash-border);
+  border-radius: var(--dash-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  outline: none;
+  transition: all var(--dash-transition);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--dash-text-primary);
+  text-align: left;
+}
+
+.exercise-picker-trigger:focus,
+.exercise-picker-trigger:hover {
+  border-color: var(--dash-text-primary);
+}
+
+.exercise-picker-trigger-content {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.exercise-picker-trigger-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--dash-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--dash-border);
+}
+
+.exercise-picker-trigger-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.exercise-picker-trigger-placeholder {
+  color: var(--dash-text-muted);
+}
+
+.exercise-picker-trigger-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

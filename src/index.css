@@ -1,0 +1,61 @@
+@import "./styles/fonts.css";
+@import "./styles/theme.css";
+@import "./styles/dashboard.css";
+@import "./styles/sidebar.css";
+@import "./styles/calculators.css";
+@import "./styles/library.css";
+@import "./styles/auth.css";
+@import "./styles/landing.css";
+@import "./styles/coming-soon.css";
+@import "./styles/settings.css";
+@import "./styles/exercise-picker.css";
+@import "./styles/legal.css";
+@import "./styles/app-coming-soon.css";
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #000000;
+  --color-on-primary: #ffffff;
+  --color-secondary: #5d5e66;
+  --color-on-surface: #1a1c1c;
+  --color-outline: #7e7576;
+  --color-outline-variant: #cfc4c5;
+
+  --font-body-md: "Inter", sans-serif;
+  --font-display-lg: "Instrument Serif", serif;
+  --font-display-lg-mobile: "Instrument Serif", serif;
+  --font-button: "Inter", sans-serif;
+  --font-body-sm: "Inter", sans-serif;
+
+  --text-body-md: 16px;
+  --text-body-md--line-height: 1.5;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 1.5;
+  --text-display-lg: 64px;
+  --text-display-lg--line-height: 1.1;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg-mobile: 40px;
+  --text-display-lg-mobile--line-height: 1.2;
+  --text-display-lg-mobile--letter-spacing: -0.01em;
+  --text-button: 15px;
+  --text-button--line-height: 1;
+
+  --spacing-unit: 8px;
+}
+
+/* Trigger HMR */
+
+/* View Transitions for Dark Mode Wave Effect */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}

@@ -1,0 +1,510 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   QORE DASHBOARD — Core Design Tokens & Shared Components
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Design Tokens ───────────────────────────────────────────────────────── */
+
+:root {
+  --dash-bg: #050505;
+  --dash-sidebar-bg: #070707;
+  --dash-surface: #0B0B0B;
+  --dash-surface-secondary: #101010;
+  --dash-surface-hover: #151515;
+  --dash-border: rgba(255, 255, 255, 0.07);
+  --dash-border-subtle: rgba(255, 255, 255, 0.04);
+  --dash-text-primary: #FFFFFF;
+  --dash-text-secondary: rgba(255, 255, 255, 0.66);
+  --dash-text-muted: rgba(255, 255, 255, 0.42);
+  --dash-accent: #d5f602;
+  --dash-accent-hover: #e2fa36;
+  --dash-danger: #EF4444;
+  --dash-danger-hover: #DC2626;
+  --dash-success: #22C55E;
+  --dash-radius-btn: 9px;
+  --dash-radius-sm: 10px;
+  --dash-radius-md: 12px;
+  --dash-radius-lg: 14px;
+  --dash-shadow-sm: none;
+  --dash-shadow-md: none;
+  --dash-shadow-lg: none;
+  --dash-transition: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark {
+  --dash-bg: #050505;
+  --dash-sidebar-bg: #070707;
+  --dash-surface: #0B0B0B;
+  --dash-surface-secondary: #101010;
+  --dash-surface-hover: #151515;
+  --dash-border: rgba(255, 255, 255, 0.07);
+  --dash-border-subtle: rgba(255, 255, 255, 0.04);
+  --dash-text-primary: #FFFFFF;
+  --dash-text-secondary: rgba(255, 255, 255, 0.66);
+  --dash-text-muted: rgba(255, 255, 255, 0.42);
+  --dash-accent: #d5f602;
+  --dash-accent-hover: #e2fa36;
+  --dash-danger: #EF4444;
+  --dash-danger-hover: #DC2626;
+  --dash-success: #22C55E;
+}
+
+/* ─── Dashboard Title Area ────────────────────────────────────────────────── */
+
+.dashboard-title-area {
+  margin-bottom: 2rem;
+}
+
+.dashboard-title {
+  font-size: 2.25rem;
+  font-weight: 400;
+  letter-spacing: -1px;
+  color: var(--dash-text-primary);
+  line-height: 1.1;
+}
+
+.dashboard-subtitle {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--dash-text-secondary);
+  line-height: 1.5;
+  max-width: 560px;
+}
+
+/* ─── Workout Builder ─────────────────────────────────────────────────────── */
+
+.workout-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ─── Builder Card (shared) ───────────────────────────────────────────────── */
+
+.builder-card {
+  background: var(--dash-surface);
+  border: 1px solid var(--dash-border);
+  border-radius: var(--dash-radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--dash-shadow-sm);
+  transition: all var(--dash-transition);
+}
+
+.builder-card:hover {
+  box-shadow: var(--dash-shadow-md);
+  border-color: var(--dash-text-muted);
+}
+
+/* Card Header */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.card-header-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--dash-radius-sm);
+  background: var(--dash-bg);
+  border: 1px solid var(--dash-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dash-text-primary);
+  flex-shrink: 0;
+}
+
+.card-header-text {
+  flex: 1;
+}
+
+.card-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--dash-text-primary);
+  line-height: 1.3;
+}
+
+.card-subtitle {
+  font-size: 0.8125rem;
+  color: var(--dash-text-muted);
+  margin-top: 1px;
+}
+
+/* ─── Client Fields ───────────────────────────────────────────────────────── */
+
+.client-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.client-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ─── Field Primitives ────────────────────────────────────────────────────── */
+
+.field-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--dash-text-secondary);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.field-label--invisible {
+  visibility: hidden;
+}
+
+.field-input {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--dash-radius-sm);
+  border: 1px solid var(--dash-border);
+  background: var(--dash-bg);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  color: var(--dash-text-primary);
+  outline: none;
+  transition: all var(--dash-transition);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.field-input::placeholder {
+  color: var(--dash-text-muted);
+}
+
+.field-input:focus {
+  border-color: var(--dash-text-primary);
+  background: var(--dash-surface);
+}
+
+/* Custom Select */
+.select-wrapper { position: relative; width: 100%; }
+
+.field-select {
+  height: 40px; padding: 0 32px 0 12px;
+  border-radius: var(--dash-radius-sm);
+  border: 1px solid var(--dash-border);
+  background: var(--dash-surface);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  color: var(--dash-text-primary);
+  outline: none; cursor: pointer;
+  appearance: none; -webkit-appearance: none;
+  transition: all var(--dash-transition);
+  width: 100%; box-sizing: border-box;
+}
+
+.field-select:focus {
+  border-color: var(--dash-text-primary);
+  background: var(--dash-surface);
+}
+
+.select-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--dash-text-muted);
+  pointer-events: none;
+}
+
+/* ─── Exercise List ───────────────────────────────────────────────────────── */
+
+.exercise-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ─── Exercise Row ────────────────────────────────────────────────────────── */
+
+.exercise-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 0.5rem;
+  border-bottom: 1px solid var(--dash-border-subtle);
+  transition: background var(--dash-transition);
+  border-radius: var(--dash-radius-sm);
+}
+
+.exercise-row:last-child {
+  border-bottom: none;
+}
+
+.exercise-row:hover {
+  background: rgba(0, 0, 0, 0.015);
+}
+
+.exercise-row-number {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--dash-radius-full);
+  background: var(--dash-bg);
+  border: 1px solid var(--dash-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--dash-text-muted);
+  flex-shrink: 0;
+  margin-top: 22px;
+}
+
+.exercise-row-fields {
+  display: grid;
+  grid-template-columns: 2fr 0.6fr 0.7fr 1.5fr 36px;
+  gap: 0.625rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.exercise-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* ─── Remove Button ───────────────────────────────────────────────────────── */
+
+.remove-button {
+  width: 36px;
+  height: 40px;
+  border-radius: var(--dash-radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--dash-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--dash-transition);
+}
+
+.remove-button:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.08);
+  color: var(--dash-danger);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.remove-button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ─── Add Exercise Buttons ────────────────────────────────────────────────── */
+
+.add-exercise-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: var(--dash-radius-sm);
+  background: var(--dash-text-primary);
+  border: 1px solid var(--dash-text-primary);
+  color: var(--dash-surface);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-left: auto;
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.add-exercise-btn::before {
+  display: none;
+}
+
+.add-exercise-btn:hover {
+  background: var(--dash-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--dash-shadow-sm);
+}
+
+.add-exercise-btn:active {
+  transform: translateY(0);
+}
+
+.add-exercise-row-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px;
+  margin-top: 0.5rem;
+  border-radius: var(--dash-radius-sm);
+  border: 1px dashed var(--dash-border);
+  background: transparent;
+  color: var(--dash-text-muted);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--dash-transition);
+}
+
+.add-exercise-row-btn:hover {
+  border-color: var(--dash-text-secondary);
+  color: var(--dash-text-secondary);
+  background: var(--dash-surface-hover);
+}
+
+.builder-card:hover { border-color: var(--dash-border); }
+
+/* Utilities */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── LIQUID GLASS PATTERN ────────────────────────────────────────────────── */
+
+/* ─── Action Area ─────────────────────────────────────────────────────────── */
+
+.action-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 0 0;
+}
+
+.export-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 480px;
+  height: 56px;
+  border-radius: var(--dash-radius-md);
+  background: var(--dash-text-primary);
+  border: 1px solid var(--dash-text-primary);
+  color: var(--dash-surface);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.export-button::before {
+  display: none;
+}
+
+.export-button:hover:not(:disabled) {
+  background: var(--dash-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--dash-shadow-md);
+}
+
+.export-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.export-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.action-hint {
+  font-size: 0.8125rem;
+  color: var(--dash-text-muted);
+  text-align: center;
+}
+
+/* ─── Spin Animation ──────────────────────────────────────────────────────── */
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .dashboard-title {
+    font-size: 1.75rem;
+  }
+
+  .client-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .exercise-row-fields {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .exercise-field--name {
+    grid-column: 1 / -1;
+  }
+
+  .exercise-field--notes {
+    grid-column: 1 / -1;
+  }
+
+  .exercise-field--remove {
+    grid-column: 1 / -1;
+    align-items: flex-end;
+  }
+
+  .exercise-field--remove .field-label {
+    display: none;
+  }
+
+  .exercise-row-number {
+    margin-top: 0;
+  }
+}
+
+/* ─── Fade In Animation & Pro Utilities ───────────────────────────────────── */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Logo Theme Switching */
+.logo-light { display: block; }
+.logo-dark { display: none; }
+.dark .logo-light { display: none !important; }
+.dark .logo-dark { display: block !important; }
+

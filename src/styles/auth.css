@@ -1,0 +1,545 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   QORE Authentication Experience V2 — Simplified Editorial Black & Lime
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.qore-auth {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  background-color: #050505;
+  color: #FFFFFF;
+  font-family: var(--q-font-sans, 'Inter', sans-serif);
+  display: flex;
+  flex-direction: column;
+}
+
+.qore-auth__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(400px, 0.92fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+}
+
+/* ─── LEFT EDITORIAL PANEL WITH BACKGROUND IMAGE ─────────────────────────── */
+.qore-auth__brand {
+  background-color: #080808;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.qore-auth__brand-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.qore-auth__brand-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.35;
+  filter: grayscale(100%) contrast(125%);
+  transform: scaleX(-1);
+}
+
+.qore-auth__brand-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8,8,8,0.7) 0%, rgba(8,8,8,0.5) 40%, rgba(5,5,5,0.92) 100%);
+}
+
+.qore-auth__brand-content {
+  position: relative;
+  z-index: 10;
+  padding: 4rem 4.5rem;
+  height: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.qore-auth__eyebrow {
+  font-family: var(--q-font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.qore-auth__brand-body {
+  margin-top: auto;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.qore-auth__headline {
+  font-family: var(--q-font-display, 'Bebas Neue', sans-serif);
+  font-size: clamp(3.2rem, 5.5vw, 4.8rem);
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.qore-auth__subtext {
+  font-family: var(--q-font-sans, 'Inter', sans-serif);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 480px;
+  margin: 0;
+}
+
+.qore-auth__brand-spacer {
+  height: 2rem;
+}
+
+/* ─── RIGHT FORM PANEL ────────────────────────────────────────────────────── */
+.qore-auth__form-panel {
+  background-color: #050505;
+  padding: 3rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.qore-auth__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2.5rem;
+}
+
+.qore-auth__logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+.qore-auth__logo:hover {
+  opacity: 0.85;
+}
+.qore-auth__logo img {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+}
+
+.qore-auth__close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.qore-auth__close-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+/* ─── FORM CONTENT CONTAINER ─────────────────────────────────────────────── */
+.qore-auth__content {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mobile Brand Header */
+.qore-auth__mobile-brand {
+  display: none;
+  margin-bottom: 2rem;
+}
+.qore-auth__mobile-headline {
+  font-family: var(--q-font-display, 'Bebas Neue', sans-serif);
+  font-size: 2.25rem;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+/* ─── MODE SWITCHER TABS ─────────────────────────────────────────────────── */
+.qore-auth__mode-switcher {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 2rem; /* 32px rhythm to title */
+}
+
+.qore-auth__mode-tab {
+  background: none;
+  border: none;
+  padding: 0 0 0.75rem 0;
+  font-family: var(--q-font-sans, 'Inter', sans-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.44);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.15s ease;
+}
+
+.qore-auth__mode-tab:hover {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.qore-auth__mode-tab--active {
+  color: #FFFFFF;
+}
+
+.qore-auth__mode-tab--active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #D5F602;
+}
+
+/* ─── TITLE BLOCK ─────────────────────────────────────────────────────────── */
+.qore-auth__title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.75rem; /* 28px rhythm to form */
+}
+
+.qore-auth__title {
+  font-family: var(--q-font-display, 'Bebas Neue', sans-serif);
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  line-height: 1.0;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.qore-auth__subtitle {
+  font-family: var(--q-font-sans, 'Inter', sans-serif);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.62);
+  margin: 0;
+}
+
+/* ─── FORM & FIELDS ───────────────────────────────────────────────────────── */
+.qore-auth__form {
+  display: flex;
+  flex-direction: column;
+}
+
+.qore-auth__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem; /* 20px rhythm between fields */
+  margin-bottom: 1.5rem; /* 24px rhythm to submit button */
+}
+
+.qore-auth__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* 8px rhythm label to input */
+}
+
+.qore-auth__label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.qore-auth__label {
+  font-family: var(--q-font-sans, 'Inter', sans-serif);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.qore-auth__forgot-link {
+  font-family: var(--q-font-sans, 'Inter', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  transition: color 0.15s ease;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.qore-auth__forgot-link:hover {
+  color: #D5F602;
+}
+
+.qore-auth__input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.qore-auth__input {
+  width: 100%;
+  height: 50px;
+  padding: 0 1rem;
+  background-color: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  font-family: var(--q-font-sans, 'Inter', sans-serif);
+  font-size: 0.92rem;
+  color: #FFFFFF;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.qore-auth__input--has-action {
+  padding-right: 2.75rem;
+}
+
+.qore-auth__input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.qore-auth__input:focus {
+  border-color: rgba(213, 246, 2, 0.75);
+  box-shadow: 0 0 0 2px rgba(213, 246, 2, 0.35);
+}
+
+.qore-auth__password-toggle {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  padding: 6px;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease;
+}
+
+.qore-auth__password-toggle:hover {
+  color: #FFFFFF;
+}
+
+/* ─── OAUTH BUTTON & DIVIDER ─────────────────────────────────────────────── */
+.qore-auth__oauth-btn {
+  width: 100%;
+  height: 50px;
+  background-color: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  color: #FFFFFF;
+  font-family: var(--q-font-sans, 'Inter', sans-serif);
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  margin-bottom: 1.25rem; /* 20px spacing */
+}
+
+.qore-auth__oauth-btn:hover:not(:disabled) {
+  background-color: #151515;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.qore-auth__divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem; /* 20px spacing */
+}
+
+.qore-auth__divider-line {
+  flex: 1;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.qore-auth__divider-text {
+  font-family: var(--q-font-sans, 'Inter', sans-serif);
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+/* ─── SUBMIT BUTTON ───────────────────────────────────────────────────────── */
+.qore-auth__submit {
+  width: 100%;
+  height: 50px;
+  background-color: #D5F602;
+  color: #050505;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--q-font-sans, 'Inter', sans-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.qore-auth__submit:hover:not(:disabled) {
+  background-color: #E5FF26;
+}
+
+.qore-auth__submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─── STATUS MESSAGES ─────────────────────────────────────────────────────── */
+.qore-auth__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 10px;
+  color: #F87171;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
+
+.qore-auth__success {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  background: rgba(213, 246, 2, 0.08);
+  border: 1px solid rgba(213, 246, 2, 0.25);
+  border-radius: 10px;
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
+
+/* ─── LEGAL NOTICE ────────────────────────────────────────────────────────── */
+.qore-auth__legal-notice {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.44);
+  text-align: center;
+  margin-top: 1.5rem; /* 24px rhythm from submit */
+  margin-bottom: 0;
+}
+
+.qore-auth__legal-notice a {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: underline;
+  transition: color 0.15s ease;
+}
+.qore-auth__legal-notice a:hover {
+  color: #D5F602;
+}
+
+/* ─── FOOTER ──────────────────────────────────────────────────────────────── */
+.qore-auth__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.qore-auth__footer-links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.qore-auth__footer-links a {
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.qore-auth__footer-links a:hover {
+  color: #FFFFFF;
+}
+
+.qore-auth__copyright {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ─── RESPONSIVE BREAKPOINTS (Mobile & Tablet < 1024px) ──────────────────── */
+@media (max-width: 1023px) {
+  .qore-auth__main {
+    grid-template-columns: 1fr;
+  }
+
+  .qore-auth__brand {
+    display: none;
+  }
+
+  .qore-auth__mobile-brand {
+    display: block;
+  }
+
+  .qore-auth__form-panel {
+    padding: 2rem 1.5rem;
+    justify-content: flex-start;
+    gap: 2rem;
+  }
+
+  .qore-auth__content {
+    max-width: 440px;
+  }
+}
+
+@media (max-width: 360px) {
+  .qore-auth__input,
+  .qore-auth__submit,
+  .qore-auth__oauth-btn {
+    height: 46px;
+    font-size: 0.88rem;
+  }
+}
+
+/* ─── ACCESSIBILITY & REDUCED MOTION ─────────────────────────────────────── */
+.qore-auth__input:focus-visible,
+.qore-auth__submit:focus-visible,
+.qore-auth__oauth-btn:focus-visible,
+.qore-auth__close-btn:focus-visible {
+  outline: 2px solid #D5F602;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qore-auth__submit,
+  .qore-auth__input,
+  .qore-auth__mode-tab {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,14 @@
+/// <reference types="vite/client" />
+
+interface ImportMetaEnv {
+  readonly VITE_SUPABASE_URL: string;
+  readonly VITE_SUPABASE_ANON_KEY: string;
+  readonly VITE_APP_URL?: string;
+  readonly VITE_SUPPORT_EMAIL?: string;
+  readonly VITE_ENABLE_META_PIXEL?: string;
+  readonly VITE_META_PIXEL_ID?: string;
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv;
+}

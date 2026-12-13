@@ -1,0 +1,380 @@
+/* ============================================================
+   QORE Mobile App — Coming Soon Page Visual System
+   Black & Electric-Lime Editorial System
+   ============================================================ */
+
+.app-page {
+  min-height: 100dvh;
+  background-color: var(--q-black, #050505);
+  color: var(--q-white, #FFFFFF);
+  display: flex;
+  flex-direction: column;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ─── HERO ANNOUNCEMENT ───────────────────────────────────── */
+.app-hero {
+  padding: 5rem 0 4.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: radial-gradient(circle at 70% 30%, rgba(213, 246, 2, 0.03) 0%, transparent 60%);
+}
+
+.app-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.app-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--q-font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.68);
+  margin-bottom: 1.25rem;
+}
+
+.app-hero__title {
+  font-family: var(--q-font-display, 'Bebas Neue', sans-serif);
+  font-size: clamp(3rem, 6.5vw, 5.2rem);
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin: 0 0 1.5rem;
+}
+
+.app-hero__subtitle {
+  font-family: var(--q-font-sans, 'Inter', sans-serif);
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 620px;
+  margin: 0 0 2.25rem;
+}
+
+.app-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ─── APP ICON CENTERPIECE ────────────────────────────────── */
+.app-hero__visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.app-icon-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.75rem;
+  background: #0B0B0B;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 36px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.app-icon-img {
+  width: 200px;
+  height: 200px;
+  border-radius: 28px;
+  object-fit: cover;
+  display: block;
+}
+
+.app-icon-label {
+  font-family: var(--q-font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ─── VALUE PREVIEW SECTION ────────────────────────────────── */
+.app-value {
+  padding: 5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.app-value__header {
+  margin-bottom: 3rem;
+}
+
+.app-value__title {
+  font-family: var(--q-font-display, 'Bebas Neue', sans-serif);
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin: 0.5rem 0 0;
+}
+
+.app-value__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+}
+
+.app-value__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.app-value__item-title {
+  font-family: var(--q-font-sans, 'Inter', sans-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.app-value__item-desc {
+  font-family: var(--q-font-sans, 'Inter', sans-serif);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.66);
+  margin: 0;
+}
+
+/* ─── MOBILE FEATURE PREVIEW (NUMBERED ROWS) ───────────────── */
+.app-features {
+  padding: 5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.app-features__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.app-features__row {
+  display: grid;
+  grid-template-columns: 80px 220px 1fr;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.app-features__row:first-child {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.app-features__num {
+  font-family: var(--q-font-mono, 'JetBrains Mono', monospace);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--q-acid, #D5F602);
+}
+
+.app-features__name {
+  font-family: var(--q-font-display, 'Bebas Neue', sans-serif);
+  font-size: 1.6rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.app-features__desc {
+  font-family: var(--q-font-sans, 'Inter', sans-serif);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.68);
+  margin: 0;
+}
+
+/* ─── LAUNCH STATUS BAND ──────────────────────────────────── */
+.app-status {
+  padding: 4.5rem 0;
+}
+
+.app-status__card {
+  padding: 3rem 2.5rem;
+  background: #0B0B0B;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.app-status__card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--q-acid, #D5F602);
+}
+
+.app-status__title {
+  font-family: var(--q-font-display, 'Bebas Neue', sans-serif);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.app-status__desc {
+  font-family: var(--q-font-sans, 'Inter', sans-serif);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 640px;
+  margin: 0;
+}
+
+.app-status__pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.app-status__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--q-font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.app-status__pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--q-acid, #D5F602);
+}
+
+.app-status__store-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: var(--q-font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ─── WEB WORKSPACE CTA SECTION ───────────────────────────── */
+.app-cta {
+  padding: 4rem 0 6rem;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.app-cta__inner {
+  max-width: 620px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.app-cta__title {
+  font-family: var(--q-font-display, 'Bebas Neue', sans-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.0;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.app-cta__desc {
+  font-family: var(--q-font-sans, 'Inter', sans-serif);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.68);
+  margin: 0;
+}
+
+/* ─── RESPONSIVE BREAKPOINTS ──────────────────────────────── */
+@media (max-width: 1024px) {
+  .app-hero__grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .app-hero__visual {
+    order: -1;
+  }
+
+  .app-features__row {
+    grid-template-columns: 60px 180px 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-hero {
+    padding: 3.5rem 0 3rem;
+  }
+
+  .app-icon-img {
+    width: 140px;
+    height: 140px;
+    border-radius: 20px;
+  }
+
+  .app-icon-frame {
+    padding: 1.25rem;
+    border-radius: 28px;
+  }
+
+  .app-features__row {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+    padding: 1.25rem 0;
+  }
+
+  .app-status__card {
+    padding: 2rem 1.25rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .app-icon-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 18px;
+  }
+}

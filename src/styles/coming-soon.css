@@ -1,0 +1,385 @@
+/* ============================================================
+   QORE Coming Soon Page Styles
+   Premium dark brutalist aesthetic — matches QORE brand
+   ============================================================ */
+
+/* ─── Root ─── */
+.cs-root {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050505;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ─── Ambient gradient orbs ─── */
+.cs-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+.cs-orb--1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(78, 216, 255, 0.18) 0%, transparent 70%);
+  top: -15%;
+  left: -10%;
+  animation: cs-float 18s ease-in-out infinite;
+}
+
+.cs-orb--2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 79, 163, 0.14) 0%, transparent 70%);
+  bottom: -10%;
+  right: -5%;
+  animation: cs-float 22s ease-in-out infinite reverse;
+}
+
+.cs-orb--3 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255, 138, 42, 0.1) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: cs-float 15s ease-in-out infinite;
+}
+
+@keyframes cs-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(30px, -20px) scale(1.05); }
+  50% { transform: translate(-20px, 15px) scale(0.95); }
+  75% { transform: translate(15px, 25px) scale(1.02); }
+}
+
+/* ─── Content wrapper ─── */
+.cs-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 1.5rem;
+  max-width: 720px;
+  width: 100%;
+  animation: cs-fade-in 1s ease-out;
+}
+
+@keyframes cs-fade-in {
+  0% { opacity: 0; transform: translateY(24px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Logo ─── */
+.cs-logo-wrap {
+  margin-bottom: 2.5rem;
+}
+
+.cs-logo {
+  height: 28px;
+  opacity: 0.9;
+  filter: brightness(1.1);
+}
+
+/* ─── Tag ─── */
+.cs-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.45rem 1.25rem;
+  border-radius: 100px;
+  margin-bottom: 2rem;
+  backdrop-filter: blur(8px);
+}
+
+.cs-tag__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ADE80;
+  display: inline-block;
+  animation: cs-pulse 2s ease-in-out infinite;
+}
+
+@keyframes cs-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.4); }
+  50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
+}
+
+/* ─── Headline ─── */
+.cs-headline {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 400;
+  color: #fff;
+  line-height: 1;
+  letter-spacing: -2.5px;
+  margin: 0 0 1.5rem 0;
+  animation: cs-fade-in 1s ease-out 0.15s both;
+}
+
+.cs-headline__italic {
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.cs-headline__dot {
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.cs-br-md {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .cs-br-md {
+    display: block;
+  }
+}
+
+/* ─── Subtitle ─── */
+.cs-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.4);
+  max-width: 520px;
+  line-height: 1.7;
+  margin: 0 0 3rem 0;
+  animation: cs-fade-in 1s ease-out 0.3s both;
+}
+
+/* ─── Countdown ─── */
+.cs-countdown {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+  animation: cs-fade-in 1s ease-out 0.45s both;
+}
+
+.cs-countdown__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cs-countdown__value {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 400;
+  color: #fff;
+  line-height: 1;
+  letter-spacing: -2px;
+  min-width: 80px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 1rem 0.75rem 0.75rem;
+  backdrop-filter: blur(12px);
+  transition: color 0.3s ease;
+}
+
+.cs-countdown__label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.cs-countdown__sep {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  color: rgba(255, 255, 255, 0.12);
+  padding-bottom: 1.5rem;
+  animation: cs-blink 1s step-end infinite;
+}
+
+@keyframes cs-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+/* ─── Email signup ─── */
+.cs-signup {
+  width: 100%;
+  max-width: 480px;
+  margin-bottom: 2.5rem;
+  animation: cs-fade-in 1s ease-out 0.6s both;
+}
+
+.cs-signup__form {
+  display: flex;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 100px;
+  padding: 5px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cs-signup__form--focused {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.03);
+}
+
+.cs-signup__input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  color: #fff;
+  padding: 0.75rem 1.25rem;
+  min-width: 0;
+}
+
+.cs-signup__input::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.cs-signup__btn {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: #fff;
+  color: #000;
+  border: none;
+  border-radius: 100px;
+  padding: 0.75rem 1.75rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.cs-signup__btn:hover {
+  transform: scale(1.03);
+  background: #e8e8e8;
+}
+
+.cs-signup__btn:active {
+  transform: scale(0.98);
+}
+
+/* Success state */
+.cs-signup__success {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  color: #4ADE80;
+  background: rgba(74, 222, 128, 0.06);
+  border: 1px solid rgba(74, 222, 128, 0.15);
+  border-radius: 100px;
+  padding: 1rem 1.5rem;
+  animation: cs-fade-in 0.5s ease-out;
+}
+
+/* ─── Social links ─── */
+.cs-social {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  animation: cs-fade-in 1s ease-out 0.75s both;
+}
+
+.cs-social__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.35);
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.cs-social__link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ─── Footer ─── */
+.cs-footer {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.15);
+  margin: 0;
+  letter-spacing: 0.04em;
+  animation: cs-fade-in 1s ease-out 0.9s both;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 640px) {
+  .cs-content {
+    padding: 2rem 1.25rem;
+  }
+
+  .cs-countdown {
+    gap: 0.35rem;
+  }
+
+  .cs-countdown__value {
+    min-width: 60px;
+    padding: 0.75rem 0.5rem 0.5rem;
+    border-radius: 12px;
+    font-size: 2rem;
+  }
+
+  .cs-countdown__sep {
+    font-size: 1.25rem;
+    padding-bottom: 1rem;
+  }
+
+  .cs-signup__form {
+    flex-direction: column;
+    border-radius: 20px;
+    padding: 4px;
+  }
+
+  .cs-signup__input {
+    text-align: center;
+    padding: 0.85rem 1rem;
+  }
+
+  .cs-signup__btn {
+    justify-content: center;
+    border-radius: 16px;
+    padding: 0.85rem 1.5rem;
+  }
+
+  .cs-subtitle {
+    font-size: 0.9rem;
+    margin-bottom: 2.5rem;
+  }
+}

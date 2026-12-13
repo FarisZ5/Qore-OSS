@@ -1,0 +1,6 @@
+{
+  "name": "QORE Hero Section",
+  "description": "A cinematic hero section with looping video background",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

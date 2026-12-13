@@ -1,0 +1,5 @@
+[functions.appsumo-webhook]
+verify_jwt = false
+
+[functions.appsumo-oauth]
+verify_jwt = false
